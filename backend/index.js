@@ -3,7 +3,7 @@ import axios from "axios";
 import cors from "cors";
 
 const app = express();
-const PORT = 4000;
+const PORT = process.env.PORT || 4000;
 app.use(cors()); // Allow all origins (for learning/demo purposes)
 
 // Fallback local quotes
@@ -41,5 +41,5 @@ app.get("/health", (req, res) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Motivation API running on http://localhost:${PORT}`);
+  console.log(`Motivation API running on port ${PORT}`);
 });
